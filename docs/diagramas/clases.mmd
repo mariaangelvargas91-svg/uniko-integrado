@@ -1,0 +1,26 @@
+classDiagram
+  class Usuario {
+    +ObjectId _id
+    +String usuario
+    +String passwordHash
+    +Date createdAt
+  }
+  class Cliente {
+    +ObjectId _id
+    +String nombre
+    +String apellido
+    +String telefono
+    +String correo
+    +Object medidas
+    +Date createdAt
+  }
+  class Pedido {
+    +ObjectId _id
+    +ObjectId cliente
+    +String descripcion
+    +Date fechaPedido
+    +Date fechaEntrega
+    +String estado
+    +Number precio
+  }
+  Cliente "1" --> "0..*" Pedido : realiza

@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph backend
+    direction LR
+    b0[app.js / server.js] --> routes --> controllers --> models
+    controllers --> utils[utils: validaciones]
+    routes --> middlewares
+    b0 --> config[config: db.js]
+    tests_b[tests]
+  end
+  subgraph frontend
+    direction LR
+    main[main.jsx] --> App[App.jsx] --> components
+    App --> services[services: api, adaptadores]
+    components --> futils[utils: validaciones]
+    tests_f[tests]
+  end
+  services -. "API REST" .-> routes

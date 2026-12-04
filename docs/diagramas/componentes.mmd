@@ -1,0 +1,12 @@
+flowchart TB
+  U([Usuario]) --> F
+  subgraph FE[Front-end React - Netlify]
+    F[Componentes<br/>Login, Clientes, Pedidos, Resumen] --> S[Servicio api.js<br/>y adaptadores]
+  end
+  S -- "HTTP + JSON (fetch)" --> R
+  subgraph BE[Back-end Node.js y Express - Render]
+    R[Rutas] --> C[Controladores] --> M[Modelos Mongoose]
+    R -.-> MW[Middlewares<br/>validarId, errores]
+    C -.-> V[Validaciones]
+  end
+  M -- "Mongoose" --> DB[(MongoDB Atlas<br/>uniko_proyecto)]

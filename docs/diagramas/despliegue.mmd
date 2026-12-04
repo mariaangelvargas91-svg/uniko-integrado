@@ -1,0 +1,6 @@
+flowchart TB
+  N([Navegador]) -- HTTPS --> NL[Netlify<br/>front-end React]
+  NL -- "HTTPS - VITE_API_URL" --> RD[Render<br/>API Node + Express]
+  RD -- "mongodb+srv - MONGO_URI" --> AT[(MongoDB Atlas)]
+  GH[(GitHub<br/>uniko-integrado)] -. "despliegue automático" .-> NL
+  GH -. "despliegue automático" .-> RD
