@@ -13,8 +13,8 @@ Arquitectura de tres capas: **front-end React → API REST Node.js/Express → M
 
 | Módulo | URL |
 |---|---|
-| Front-end (Netlify) | _pendiente: pegar URL_ |
-| API (Render) | _pendiente: pegar URL_ |
+| Front-end (Netlify) | https://uniko-integrado.netlify.app |
+| API (Render) | https://uniko-integrado.onrender.com |
 | Base de datos | MongoDB Atlas (clúster gratuito) |
 
 ## Ejecutar en local
