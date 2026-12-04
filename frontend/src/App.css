@@ -1,0 +1,38 @@
+/* Estilos globales de Uniko */
+:root { --rosa:#b0426b; --rosa-claro:#f8e8ee; --texto:#2b2b2b; --borde:#e2d3d9; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, Arial, sans-serif; background:#fdf8fa; color:var(--texto); }
+.contenedor { max-width: 1000px; margin: 0 auto; padding: 16px; }
+.encabezado { text-align:center; padding: 12px 0; }
+.encabezado h1 { margin:0; color:var(--rosa); letter-spacing:2px; }
+.encabezado p { margin:4px 0 0; color:#777; }
+.menu { display:flex; gap:8px; justify-content:center; margin-bottom:16px; }
+.menu button { padding:8px 20px; border:1px solid var(--rosa); background:#fff; color:var(--rosa); border-radius:20px; cursor:pointer; }
+.menu button.activo { background:var(--rosa); color:#fff; }
+.tarjeta { background:#fff; border:1px solid var(--borde); border-radius:10px; padding:16px; margin-bottom:16px; }
+.tarjeta h2 { margin-top:0; color:var(--rosa); }
+.rejilla { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; }
+.campo { display:flex; flex-direction:column; margin-bottom:8px; }
+.campo label { font-size:.85rem; margin-bottom:4px; }
+input, select, textarea { padding:8px; border:1px solid var(--borde); border-radius:6px; font:inherit; width:100%; }
+.error { color:#c0392b; font-size:.8rem; margin-top:2px; }
+.aviso { background:#fff3cd; padding:8px; border-radius:6px; }
+.mensaje { background:#e6f4ea; border:1px solid #9ad0a8; padding:10px; border-radius:6px; text-align:center; }
+.acciones { margin-top:8px; display:flex; gap:8px; }
+button { padding:6px 12px; border:1px solid var(--borde); background:#fff; border-radius:6px; cursor:pointer; margin-right:4px; }
+button.primario { background:var(--rosa); color:#fff; border-color:var(--rosa); }
+button.peligro { color:#c0392b; border-color:#c0392b; }
+table { width:100%; border-collapse:collapse; margin-top:10px; font-size:.9rem; }
+th, td { border-bottom:1px solid var(--borde); padding:8px; text-align:left; }
+th { background:var(--rosa-claro); }
+.estado { padding:2px 8px; border-radius:10px; font-size:.75rem; background:#eee; }
+.estado.PENDIENTE { background:#fff3cd; }
+.estado.EN_PROCESO { background:#d6e9ff; }
+.estado.ENTREGADO { background:#d4edda; }
+.reloj { color:#777; margin-top:-8px; }
+.resumen .dato { background:var(--rosa-claro); border-radius:8px; padding:12px; text-align:center; }
+.resumen .dato strong { display:block; font-size:1.5rem; color:var(--rosa); }
+@media (max-width:600px) { table { font-size:.75rem; } }
+.sesion { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:.9rem; }
+.login { max-width:380px; margin:24px auto; }
+.error-api { background:#fdecea; border:1px solid #f1a9a0; color:#8a1f11; }
