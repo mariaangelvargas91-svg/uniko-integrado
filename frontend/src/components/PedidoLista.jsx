@@ -1,22 +1,35 @@
-// Tabla de pedidos (HU-08). Muestra el nombre del cliente buscándolo por su id.
+import { useState } from 'react';
+
+// Tabla de pedidos (HU-08) con filtro por estado.
 export default function PedidoLista({ pedidos, clientes, alEditar, alEliminar }) {
+  const [filtro, setFiltro] = useState('TODOS');
+
   const nombreCliente = (id) => {
     const c = clientes.find((x) => x.id === id);
     return c ? `${c.nombre} ${c.apellido}` : 'Cliente eliminado';
   };
 
+  const visibles = filtro === 'TODOS' ? pedidos : pedidos.filter((p) => p.estado === filtro);
+
   return (
     <div className="tarjeta">
-      <h2>Pedidos ({pedidos.length})</h2>
+      <h2>Pedidos ({visibles.length})</h2>
+      <label htmlFor="filtroEstado">Filtrar por estado</label>
+      <select id="filtroEstado" value={filtro} onChange={(e) => setFiltro(e.target.value)}>
+        <option value="TODOS">Todos</option>
+        <option value="PENDIENTE">PENDIENTE</option>
+        <option value="EN_PROCESO">EN_PROCESO</option>
+        <option value="ENTREGADO">ENTREGADO</option>
+      </select>
       <table>
         <thead>
           <tr><th>N.º</th><th>Cliente</th><th>Descripción</th><th>Pedido</th><th>Entrega</th><th>Estado</th><th>Precio</th><th>Acciones</th></tr>
         </thead>
         <tbody>
-          {pedidos.length === 0 ? (
+          {visibles.length === 0 ? (
             <tr><td colSpan="8">No hay pedidos registrados.</td></tr>
           ) : (
-            pedidos.map((p) => (
+            visibles.map((p) => (
               <tr key={p.id}>
                 <td>{p.id}</td>
                 <td>{nombreCliente(p.idCliente)}</td>

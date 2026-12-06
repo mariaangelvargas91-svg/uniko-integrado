@@ -37,7 +37,7 @@ export default function App() {
   const avisar = (texto) => {
     setError('');
     setMensaje(texto);
-    setTimeout(() => setMensaje(''), 3000);
+    setTimeout(() => setMensaje(''), 6000);
   };
 
   // Carga clientes y pedidos desde la API.

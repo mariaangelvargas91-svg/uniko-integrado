@@ -14,20 +14,11 @@ export default class PanelResumen extends React.Component {
   // Montaje: el componente ya está en pantalla -> se inicia el reloj.
   componentDidMount() {
     this.temporizador = setInterval(() => this.setState({ ahora: new Date() }), 1000);
-    console.log('PanelResumen: montado');
-  }
-
-  // Actualización: se ejecuta cuando cambian las props o el estado.
-  componentDidUpdate(propsAnteriores) {
-    if (propsAnteriores.pedidos.length !== this.props.pedidos.length) {
-      console.log('PanelResumen: cambió la cantidad de pedidos');
-    }
   }
 
   // Desmontaje: se limpia el temporizador para evitar fugas de memoria.
   componentWillUnmount() {
     clearInterval(this.temporizador);
-    console.log('PanelResumen: desmontado');
   }
 
   render() {
